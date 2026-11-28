@@ -22,6 +22,7 @@ body {
     background-color: var(--bg);
     color: var(--text-primary);
     height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     padding: 4rem 1rem; /* More top/bottom padding */
@@ -32,6 +33,9 @@ body {
 .container {
     width: 100%;
     max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Header */
@@ -104,9 +108,8 @@ header {
     font-weight: 600;
 }
 
-/* BUG #18: Stat Inversion (Inverted colors) */
-.income h3 { color: var(--text-secondary); }
-.expense h3 { color: var(--text-primary); }
+.income h3 { color: var(--text-primary); }
+.expense h3 { color: var(--text-secondary); }
 
 /* Controls */
 .controls {
@@ -141,8 +144,6 @@ header {
     cursor: pointer;
     font-size: 0.8rem;
     transition: opacity 0.2s;
-    /* BUG #13: Click through button */
-    pointer-events: none;
 }
 
 .btn-add:hover {
@@ -154,13 +155,16 @@ header {
     margin-top: 1rem;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 340px); /* Increased available height for list */
+    flex: 1;
+    min-height: 0;
 }
 
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-bottom: 2rem;
 }
 
@@ -198,8 +202,7 @@ header {
     list-style: none;
     display: flex;
     flex-direction: column;
-    /* BUG #3: Overflow hidden hides items */
-    overflow: hidden; 
+    overflow-y: auto;
     padding-right: 5px;
 }
 
@@ -226,9 +229,14 @@ header {
     opacity: 0.7;
 }
 
+.item-details {
+    min-width: 0;
+}
+
 .item-details p {
     font-weight: 500;
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
 }
 
 .item-details span {
@@ -272,8 +280,7 @@ header {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s;
-    /* BUG #10: Z-index too low */
-    z-index: 1;
+    z-index: 100;
 }
 
 .modal-overlay.active {
@@ -286,9 +293,10 @@ header {
     border: 1px solid var(--border);
     width: 90%;
     max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
     padding: 2.5rem;
-    /* BUG #2: Overriding visibility logic */
-    display: none;
+    display: block;
 }
 
 .modal-header {
@@ -334,10 +342,9 @@ header {
     outline: none;
 }
 
-/* BUG #16: Invisible Dropdown Options */
 .form-group select option {
     background: #0f172a;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .type-selector {
@@ -383,4 +390,41 @@ header {
     letter-spacing: 0.1em;
     cursor: pointer;
     margin-top: 1rem;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    header {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .balance-card h2 {
+        font-size: 1.85rem;
+    }
+
+    .stats-grid {
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .section-header {
+        margin-bottom: 1rem;
+    }
+
+    .transaction-item {
+        gap: 0.75rem;
+        padding: 1rem 0;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+    }
+
+    .modal-header {
+        margin-bottom: 1.5rem;
+    }
 }
